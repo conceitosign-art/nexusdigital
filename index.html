@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Digital</title>
+<style>
+/* Reset e fonte */
+* {margin:0;padding:0;box-sizing:border-box;font-family:'Arial',sans-serif;}
+body{overflow-x:hidden;color:#0ff;}
+
+/* Fundo animado com canvas */
+#bgCanvas{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    z-index:-1;
+}
+
+/* Hero Section */
+.hero{text-align:center;padding:80px 20px;}
+.hero h1{
+    font-size:2.5em;
+    text-shadow:0 0 5px #0ff,0 0 10px #0ff,0 0 20px #0ff,0 0 40px #0ff;
+    animation:neonGlow 1.5s ease-in-out infinite alternate;
+}
+.hero h2{font-size:1.3em;margin:15px 0;color:#0ff;text-shadow:0 0 5px #0ff,0 0 10px #0ff;}
+@keyframes neonGlow{
+    from {text-shadow:0 0 5px #0ff,0 0 10px #0ff,0 0 20px #0ff,0 0 40px #0ff;}
+    to {text-shadow:0 0 10px #0ff,0 0 20px #0ff,0 0 30px #0ff,0 0 60px #0ff;}
+}
+
+/* Botão principal */
+.hero .btn{
+    display:inline-block;background:linear-gradient(90deg,#0ff,#f0f);
+    color:#000;font-weight:bold;padding:15px 30px;border-radius:50px;
+    text-decoration:none;box-shadow:0 0 20px #0ff,0 0 40px #f0f;transition:.3s;
+}
+.hero .btn:hover{transform:scale(1.1);box-shadow:0 0 40px #0ff,0 0 80px #f0f;}
+
+/* Serviços */
+.services{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;max-width:1200px;margin:40px auto;padding:0 20px;
+}
+.card{
+    background:rgba(0,255,255,0.05);border:2px solid #0ff;
+    border-radius:15px;padding:25px;text-align:center;
+    box-shadow:0 0 15px #0ff;transition:.3s;cursor:pointer;
+}
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 25px #0ff,0 0 50px #f0f,0 0 70px #0ff;
+}
+.card h3{margin-bottom:12px;font-size:1.3em;}
+.card p{font-size:0.95em;color:#0ff;}
+
+/* WhatsApp flutuante */
+.whatsapp-btn{
+    position:fixed;bottom:20px;right:20px;background:#0ff;color:#000;
+    border:none;padding:15px 20px;border-radius:50px;
+    font-weight:bold;font-size:1em;cursor:pointer;
+    box-shadow:0 0 20px #0ff;z-index:100;display:flex;align-items:center;gap:10px;
+    text-decoration:none;transition:.3s;
+}
+.whatsapp-btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 40px #0ff,0 0 80px #f0f,0 0 120px #0ff;
+}
+
+/* Pop-up empresas */
+#popup{
+    position:fixed;bottom:80px;right:20px;background:rgba(0,255,255,0.15);
+    border:2px solid #0ff;border-radius:12px;padding:15px 20px;
+    color:#0ff;font-weight:bold;box-shadow:0 0 25px #0ff;
+    display:none;z-index:200;animation:popupFade 0.5s forwards;
+}
+@keyframes popupFade{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* Rodapé */
+footer{margin-top:60px;padding:15px;text-align:center;border-top:1px solid #0ff;color:#0ff;font-size:0.9em;}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<!-- Hero -->
+<div class="hero">
+    <h1>Nexus Digital</h1>
+    <h2>+400 sites já hospedados | Seriedade e rapidez</h2>
+    <a class="btn" href="https://api.whatsapp.com/send?phone=559884584345&text=Quero%20um%20site%20da%20Nexus!" target="_blank">Quero um site!</a>
+</div>
+
+<!-- Serviços -->
+<div class="services">
+    <div class="card"><h3>Sites Profissionais</h3><p>Criação de sites modernos, responsivos e totalmente funcionais.</p></div>
+    <div class="card"><h3>Hospedagem Confiável</h3><p>Servidores estáveis para garantir que seu site nunca saia do ar.</p></div>
+    <div class="card"><h3>Suporte 24/7</h3><p>Atendimento rápido para resolver qualquer problema em minutos.</p></div>
+</div>
+
+<!-- WhatsApp flutuante -->
+<a class="whatsapp-btn" href="https://api.whatsapp.com/send?phone=559884584345&text=Quero%20um%20site%20da%20Nexus!" target="_blank">WhatsApp</a>
+
+<!-- Pop-up -->
+<div id="popup"></div>
+<audio id="pix-sound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3" preload="auto"></audio>
+
+<!-- Rodapé -->
+<footer>&copy; 2026 Nexus Digital. Todos os direitos reservados.</footer>
+
+<script>
+// Lista de 50 empresas
+const empresas=["Alpha Tech","Beta Corp","Gamma Solutions","Delta Sistemas","Epsilon Digital",
+"Zeta Web","Eta Enterprises","Theta Design","Iota Soft","Kappa Ventures",
+"Lambda Labs","Mu Marketing","Nu Networks","Xi Innovations","Omicron Media",
+"Pi Productions","Rho Studios","Sigma Creations","Tau Systems","Upsilon Tech",
+"Phi Solutions","Chi Web","Psi Digital","Omega Group","NeoTech","Cyber Solutions",
+"BluePixel","RedByte","Quantum Media","Digital Flow","WebStorm","NextLevel","BrightCode",
+"PixelWave","CodeFactory","Hyperlink","NetWorks","Infinity Tech","Matrix Solutions",
+"Skyline Media","Nova Systems","StarTech","Vision Digital","Alpha Web","Beta Design",
+"Gamma Media","Delta Corp","Epsilon Web","Zeta Solutions","OmniTech","CyberNova"
+];
+
+// Função pop-up
+function mostrarPopup(){
+    const popup=document.getElementById('popup');
+    const empresa=empresas[Math.floor(Math.random()*empresas.length)];
+    popup.textContent=`A empresa ${empresa} acabou de comprar um site Nexus!`;
+    popup.style.display='block';
+    document.getElementById('pix-sound').play();
+    setTimeout(()=>{popup.style.display='none';},8000);
+}
+setInterval(mostrarPopup,180000);
+setTimeout(mostrarPopup,10000);
+
+// === Fundo animado com partículas neon ===
+const canvas=document.getElementById('bgCanvas');
+const ctx=canvas.getContext('2d');
+let w=canvas.width=window.innerWidth;
+let h=canvas.height=window.innerHeight;
+window.addEventListener('resize',()=>{w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;});
+
+const particles=[];
+for(let i=0;i<150;i++){
+    particles.push({
+        x:Math.random()*w,
+        y:Math.random()*h,
+        r:Math.random()*1.5+0.5,
+        dx:(Math.random()-0.5)*0.5,
+        dy:(Math.random()-0.5)*0.5,
+        alpha:Math.random()*0.7+0.3
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,w,h);
+    // fundo gradiente
+    const grad=ctx.createLinearGradient(0,0,w,h);
+    grad.addColorStop(0,'#001');
+    grad.addColorStop(1,'#01010a');
+    ctx.fillStyle=grad;
+    ctx.fillRect(0,0,w,h);
+
+    particles.forEach(p=>{
+        p.x+=p.dx;
+        p.y+=p.dy;
+        if(p.x<0||p.x>w)p.dx*=-1;
+        if(p.y<0||p.y>h)p.dy*=-1;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle=`rgba(0,255,255,${p.alpha})`;
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
